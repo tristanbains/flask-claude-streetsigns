@@ -1,23 +1,141 @@
 {% extends "base.html" %}
 
-{% block title %}Home - Flask App{% endblock %}
+{% block title %}Street Sign Generator{% endblock %}
+
+{% block header %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-gray-900">Street Sign Generator</h1>
+    <p class="text-xl text-gray-600 font-medium leading-relaxed mt-2">Create custom, city-authentic street signs for wall art</p>
+</div>
+{% endblock %}
 
 {% block content %}
-<div id="index--container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-    <div id="index--hero" class="text-center">
-        <h1 id="index--hero--title" class="text-5xl font-extrabold text-gray-900 mb-6">
-            Welcome to Flask
-        </h1>
-        <p id="index--hero--subtitle" class="text-xl text-gray-600 mb-8">
-            Your minimal Flask template is ready to go.
-        </p>
-        <div id="index--hero--cta" class="flex justify-center gap-4">
-            <a href="#"
-               id="index--hero--cta-primary"
-               class="inline-flex items-center justify-center rounded-full bg-gray-900 text-white font-semibold px-8 py-3.5 hover:bg-gray-700 transition duration-300">
-                Get Started
-            </a>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <!-- City Selector Section -->
+    <div id="index--city-selector" class="mb-12">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-4">Select City Style</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+            <button id="index--city-selector--paris" class="city-btn inline-flex items-center justify-center rounded-full font-medium px-4 py-3 transition duration-150 bg-gray-900 text-white hover:bg-gray-700" data-city="paris">
+                Paris
+            </button>
+            <button id="index--city-selector--london" class="city-btn inline-flex items-center justify-center rounded-full font-medium px-4 py-3 transition duration-150 bg-gray-100 text-gray-700 hover:bg-gray-200" data-city="london">
+                London
+            </button>
+            <button id="index--city-selector--newyork" class="city-btn inline-flex items-center justify-center rounded-full font-medium px-4 py-3 transition duration-150 bg-gray-100 text-gray-700 hover:bg-gray-200" data-city="newyork">
+                New York
+            </button>
+            <button id="index--city-selector--amsterdam" class="city-btn inline-flex items-center justify-center rounded-full font-medium px-4 py-3 transition duration-150 bg-gray-100 text-gray-700 hover:bg-gray-200" data-city="amsterdam">
+                Amsterdam
+            </button>
+            <button id="index--city-selector--berlin" class="city-btn inline-flex items-center justify-center rounded-full font-medium px-4 py-3 transition duration-150 bg-gray-100 text-gray-700 hover:bg-gray-200" data-city="berlin">
+                Berlin
+            </button>
+            <button id="index--city-selector--barcelona" class="city-btn inline-flex items-center justify-center rounded-full font-medium px-4 py-3 transition duration-150 bg-gray-100 text-gray-700 hover:bg-gray-200" data-city="barcelona">
+                Barcelona
+            </button>
+            <button id="index--city-selector--tokyo" class="city-btn inline-flex items-center justify-center rounded-full font-medium px-4 py-3 transition duration-150 bg-gray-100 text-gray-700 hover:bg-gray-200" data-city="tokyo">
+                Tokyo
+            </button>
+            <button id="index--city-selector--rome" class="city-btn inline-flex items-center justify-center rounded-full font-medium px-4 py-3 transition duration-150 bg-gray-100 text-gray-700 hover:bg-gray-200" data-city="rome">
+                Rome
+            </button>
+            <button id="index--city-selector--vienna" class="city-btn inline-flex items-center justify-center rounded-full font-medium px-4 py-3 transition duration-150 bg-gray-100 text-gray-700 hover:bg-gray-200" data-city="vienna">
+                Vienna
+            </button>
+            <button id="index--city-selector--brussels" class="city-btn inline-flex items-center justify-center rounded-full font-medium px-4 py-3 transition duration-150 bg-gray-100 text-gray-700 hover:bg-gray-200" data-city="brussels">
+                Brussels
+            </button>
         </div>
     </div>
+
+    <!-- Preview Area -->
+    <div id="index--preview" class="mb-12">
+        <div class="bg-white p-8 lg:p-10 rounded-3xl shadow-lg border border-gray-200">
+            <div id="index--preview--svg-container" class="w-full flex items-center justify-center min-h-[200px]">
+                <!-- SVG preview will be inserted here by JavaScript -->
+                <div class="text-gray-400 text-lg">Loading preview...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Text Inputs Section -->
+    <div id="index--text-inputs" class="mb-8">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-4">Customize Your Sign</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div>
+                <label for="index--text-inputs--street" id="index--text-inputs--street-label" class="block text-base font-medium text-gray-700 mb-2">
+                    Street Name
+                </label>
+                <input
+                    type="text"
+                    id="index--text-inputs--street"
+                    class="w-full px-4 py-3 rounded-2xl border-2 border-gray-200 focus:border-red-300 focus:ring-2 focus:ring-red-300 focus:outline-none transition duration-150"
+                    placeholder="Enter street name"
+                    maxlength="30"
+                />
+                <div class="text-sm text-gray-500 mt-1">
+                    <span id="index--text-inputs--street-counter">0</span> / <span id="index--text-inputs--street-max">30</span>
+                </div>
+            </div>
+            <div>
+                <label for="index--text-inputs--district" id="index--text-inputs--district-label" class="block text-base font-medium text-gray-700 mb-2">
+                    District <span class="text-gray-500 text-sm">(optional)</span>
+                </label>
+                <input
+                    type="text"
+                    id="index--text-inputs--district"
+                    class="w-full px-4 py-3 rounded-2xl border-2 border-gray-200 focus:border-red-300 focus:ring-2 focus:ring-red-300 focus:outline-none transition duration-150"
+                    placeholder="Enter district"
+                    maxlength="30"
+                />
+                <div class="text-sm text-gray-500 mt-1">
+                    <span id="index--text-inputs--district-counter">0</span> / <span id="index--text-inputs--district-max">30</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons Section -->
+    <div id="index--actions" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+        <button
+            id="index--actions--random-text"
+            class="inline-flex items-center justify-center rounded-full font-semibold px-6 py-3.5 transition duration-300 bg-gray-100 text-gray-800 hover:bg-gray-200 focus:ring-2 focus:ring-red-300">
+            Random Text
+        </button>
+        <button
+            id="index--actions--random-style"
+            class="inline-flex items-center justify-center rounded-full font-semibold px-6 py-3.5 transition duration-300 bg-gray-100 text-gray-800 hover:bg-gray-200 focus:ring-2 focus:ring-red-300">
+            Random Style
+        </button>
+        <button
+            id="index--actions--download-svg"
+            class="inline-flex items-center justify-center rounded-full font-semibold px-6 py-3.5 transition duration-300 shadow-xl bg-gray-900 text-white hover:bg-gray-700 focus:ring-4 focus:ring-gray-300">
+            Download SVG
+        </button>
+        <button
+            id="index--actions--download-png"
+            class="inline-flex items-center justify-center rounded-full font-semibold px-6 py-3.5 transition duration-300 shadow-xl bg-gray-900 text-white hover:bg-gray-700 focus:ring-4 focus:ring-gray-300">
+            Download PNG
+        </button>
+    </div>
+
+    <!-- Instructions Section -->
+    <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-200">
+        <h3 class="text-2xl font-semibold text-gray-800 mb-4">How to Use</h3>
+        <ol class="space-y-2 text-base text-gray-800 leading-relaxed">
+            <li><strong>1.</strong> Select a city style from the buttons above</li>
+            <li><strong>2.</strong> Enter your custom street name and optional district</li>
+            <li><strong>3.</strong> Watch the preview update in real-time</li>
+            <li><strong>4.</strong> Use "Random" buttons to explore different options</li>
+            <li><strong>5.</strong> Download as SVG (scalable) or PNG (1000px wide) for printing</li>
+            <li><strong>6.</strong> Share the URL to reproduce your exact design</li>
+        </ol>
+    </div>
+
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/street-sign-generator.js') }}"></script>
 {% endblock %}

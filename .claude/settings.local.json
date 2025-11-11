@@ -4,7 +4,13 @@
       "Bash(uv sync:*)",
       "Bash(tree:*)",
       "Bash(openspec list:*)",
-      "Bash(openspec validate:*)"
+      "Bash(openspec validate:*)",
+      "Bash(mkdir:*)",
+      "Bash(npm run build:*)",
+      "Bash(uv run python:*)",
+      "Bash(curl:*)",
+      "Bash(openspec archive initialize-street-sign-generator:*)",
+      "SlashCommand(/openspec:proposal Add dynamic width street signs and London postcode field)"
     ],
     "deny": [],
     "ask": []
