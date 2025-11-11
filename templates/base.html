@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Flask App{% endblock %}</title>
+
+    <!-- Tailwind CSS -->
+    <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+
+    {% block head %}{% endblock %}
+</head>
+<body class="font-sans antialiased">
+    <!-- Header -->
+    <header id="base--header" class="bg-white border-b border-gray-200">
+        {% block header %}
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <h1 class="text-2xl font-semibold text-gray-800">Flask App</h1>
+        </div>
+        {% endblock %}
+    </header>
+
+    <!-- Main Content -->
+    <main id="base--main" class="min-h-screen bg-gray-50">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer id="base--footer" class="bg-white border-t border-gray-200">
+        {% block footer %}
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <p class="text-sm text-gray-500 text-center">
+                © 2024 Flask App. Built with Flask + Tailwind CSS.
+            </p>
+        </div>
+        {% endblock %}
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

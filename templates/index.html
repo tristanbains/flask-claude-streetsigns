@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Flask App{% endblock %}
+
+{% block content %}
+<div id="index--container" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+    <div id="index--hero" class="text-center">
+        <h1 id="index--hero--title" class="text-5xl font-extrabold text-gray-900 mb-6">
+            Welcome to Flask
+        </h1>
+        <p id="index--hero--subtitle" class="text-xl text-gray-600 mb-8">
+            Your minimal Flask template is ready to go.
+        </p>
+        <div id="index--hero--cta" class="flex justify-center gap-4">
+            <a href="#"
+               id="index--hero--cta-primary"
+               class="inline-flex items-center justify-center rounded-full bg-gray-900 text-white font-semibold px-8 py-3.5 hover:bg-gray-700 transition duration-300">
+                Get Started
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

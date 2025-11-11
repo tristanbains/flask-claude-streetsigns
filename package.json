@@ -1,0 +1,14 @@
+{
+  "name": "flask-minimal-template",
+  "version": "0.1.0",
+  "description": "Minimal Flask template with Tailwind CSS",
+  "scripts": {
+    "build": "tailwindcss -i ./static/css/input.css -o ./static/css/main.css --minify",
+    "dev": "tailwindcss -i ./static/css/input.css -o ./static/css/main.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0",
+    "daisyui": "^4.4.0",
+    "@tailwindcss/typography": "^0.5.10"
+  }
+}
