@@ -30,28 +30,28 @@ The application SHALL provide an intuitive interface for users to select from 10
 ---
 
 ### Requirement: Text Input Fields
-The application SHALL provide text input fields for customizing street sign content.
+The application SHALL provide text input fields for customizing street sign content, with support for variable numbers of fields per city.
 
-#### Scenario: Primary street name input
-- GIVEN the application page is displayed
-- WHEN the user views the form
-- THEN a text input field for street name MUST be visible
-- AND it MUST be labeled according to the selected city's convention
-- AND it MUST show real-time character count if a limit exists
+#### Scenario: Three-field city input display
+- GIVEN London city is selected
+- WHEN the input form is rendered
+- THEN three input fields MUST be visible: street, postcode, and district
+- AND the postcode field MUST be positioned between street and district fields
+- AND the postcode field MUST be labeled "Postcode"
 
-#### Scenario: Secondary district/area input
-- GIVEN a city style with an optional district field
+#### Scenario: Conditional field visibility
+- GIVEN a city style with only two text fields
 - WHEN that city is selected
-- THEN a secondary text input field MUST appear
-- AND it MUST be labeled with city-specific terminology (e.g., "Arrondissement", "Borough")
-- AND it MUST be clearly marked as optional if not required
+- THEN only street and district fields MUST be visible
+- AND the postcode field (if present in DOM) MUST be hidden
+- WHEN London is selected
+- THEN the postcode field MUST become visible
 
-#### Scenario: Real-time preview updates
-- GIVEN a user types in any text input field
-- WHEN a character is added or removed
-- THEN the SVG preview MUST update in real-time
-- AND there MUST be no perceptible lag (< 100ms)
-- AND cursor focus MUST remain in the input field
+#### Scenario: Three-field character counting
+- GIVEN London city with three input fields
+- WHEN text is entered in any field
+- THEN each field MUST display its own character counter
+- AND character limits MUST be enforced per field configuration
 
 ---
 
@@ -98,29 +98,25 @@ The application SHALL provide clearly labeled download buttons for SVG and PNG f
 ---
 
 ### Requirement: URL Parameter Handling
-The application SHALL support shareable URLs with configuration parameters.
+The application SHALL support URL parameters for all city-specific fields including optional postcode.
 
-#### Scenario: URL parameter encoding on change
-- GIVEN a user selects a city and enters custom text
+#### Scenario: URL parameter encoding with postcode
+- GIVEN London is selected with street, postcode, and district values entered
 - WHEN the configuration changes
-- THEN the browser URL MUST update with query parameters
-- AND parameters MUST include: `?city=[id]&street=[text]&district=[text]`
-- AND text values MUST be properly URL-encoded
+- THEN the URL MUST include parameters: `?city=london&street=[text]&postcode=[text]&district=[text]`
+- AND all text values MUST be properly URL-encoded
 
-#### Scenario: URL parameter decoding on load
-- GIVEN a user opens a URL with configuration parameters
+#### Scenario: URL parameter decoding with postcode
+- GIVEN a URL with postcode parameter
 - WHEN the page loads
-- THEN the city selector MUST reflect the city from the URL
-- AND the text fields MUST be populated with decoded URL values
-- AND the preview MUST render with the URL configuration
+- THEN the postcode input field MUST be populated with the decoded URL value
+- AND the preview MUST render with the postcode text
 
-#### Scenario: Share button functionality
-- GIVEN a user clicks a "Share" button (if implemented)
-- WHEN the button is activated
-- THEN the current URL with parameters MUST be copied to the clipboard
-- AND a confirmation message MUST be shown to the user
-
----
+#### Scenario: URL parameter optional postcode
+- GIVEN a URL without postcode parameter
+- WHEN London is loaded
+- THEN the postcode field MUST be empty (showing placeholder)
+- AND the application MUST function normally without error
 
 ### Requirement: Preview Area Display
 The application SHALL provide a prominent, responsive preview area for real-time design visualization.

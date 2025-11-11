@@ -29,8 +29,8 @@ The application SHALL calculate SVG viewBox width dynamically based on text cont
 
 ## MODIFIED Requirements
 
-### Requirement: Template placeholder replacement
-The application SHALL replace template placeholders with user text, supporting variable numbers of placeholders per city.
+### Requirement: Client-Side SVG Generation
+The application SHALL generate street sign SVGs entirely in the client's browser using JavaScript, supporting variable numbers of text placeholders per city.
 
 #### Scenario: Three-placeholder template replacement
 - GIVEN an SVG template with `{{street}}`, `{{postcode}}`, and `{{district}}` placeholders

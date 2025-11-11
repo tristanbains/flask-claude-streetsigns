@@ -10,7 +10,11 @@
       "Bash(uv run python:*)",
       "Bash(curl:*)",
       "Bash(openspec archive initialize-street-sign-generator:*)",
-      "SlashCommand(/openspec:proposal Add dynamic width street signs and London postcode field)"
+      "SlashCommand(/openspec:proposal Add dynamic width street signs and London postcode field)",
+      "Bash(python3:*)",
+      "Bash(openspec archive add-dynamic-width-and-london-postcode:*)",
+      "SlashCommand(/openspec:proposal Fix London street sign postcode design and remove character limits)",
+      "Bash(node --check:*)"
     ],
     "deny": [],
     "ask": []

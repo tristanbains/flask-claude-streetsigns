@@ -4,29 +4,14 @@
 TBD - created by archiving change initialize-street-sign-generator. Update Purpose after archive.
 ## Requirements
 ### Requirement: Client-Side SVG Generation
-The application SHALL generate street sign SVGs entirely in the client's browser using JavaScript.
+The application SHALL generate street sign SVGs entirely in the client's browser using JavaScript, supporting variable numbers of text placeholders per city.
 
-#### Scenario: Real-time preview generation
-- GIVEN a user enters text in a street name input field
-- WHEN the input value changes
-- THEN the SVG preview MUST update within 100ms
-- AND the update MUST happen without any server requests
-
-#### Scenario: City style switching
-- GIVEN a user selects a different city style
-- WHEN the selection changes
-- THEN the SVG preview MUST regenerate with the new city's template
-- AND placeholder text MUST update to the new city's defaults
-- AND the preview MUST render within 100ms
-
-#### Scenario: Template placeholder replacement
-- GIVEN an SVG template with `{{street}}` and `{{district}}` placeholders
+#### Scenario: Three-placeholder template replacement
+- GIVEN an SVG template with `{{street}}`, `{{postcode}}`, and `{{district}}` placeholders
 - WHEN user text is inserted
-- THEN placeholders MUST be replaced with actual user input
+- THEN all three placeholders MUST be replaced with corresponding input values
 - AND special characters MUST be properly escaped for SVG
-- AND text MUST be wrapped or truncated to fit the sign's dimensions
-
----
+- AND the viewBox MUST be adjusted dynamically for text length
 
 ### Requirement: SVG Export Functionality
 The application SHALL enable users to download their customized street signs as SVG files.
@@ -48,32 +33,14 @@ The application SHALL enable users to download their customized street signs as 
 ---
 
 ### Requirement: PNG Export Functionality
-The application SHALL enable users to download their customized street signs as PNG files.
+The application SHALL calculate PNG dimensions from actual SVG dimensions rather than fixed aspect ratios.
 
-#### Scenario: PNG download trigger
-- GIVEN a user clicks the "Download PNG" button
-- WHEN the action is executed
-- THEN the current SVG MUST be converted to a PNG image
-- AND the PNG MUST have a width of exactly 1000 pixels
-- AND the height MUST be proportional based on the city style's aspect ratio
-- AND the file MUST be named `street-sign-[cityname]-[timestamp].png`
-
-#### Scenario: PNG conversion process
-- GIVEN an SVG needs to be converted to PNG
-- WHEN the conversion happens
-- THEN an HTML5 Canvas element MUST be used
-- AND the canvas MUST render the SVG at the correct dimensions
-- AND the canvas MUST be exported as a PNG Blob
-- AND the Blob MUST be downloaded using the browser's download API
-
-#### Scenario: PNG quality
-- GIVEN a downloaded PNG file
-- WHEN the file is examined
-- THEN text MUST be sharp and readable
-- AND colors MUST match the SVG preview exactly
-- AND the aspect ratio MUST match the selected city style
-
----
+#### Scenario: PNG dimension calculation from SVG
+- GIVEN an SVG with dynamically calculated dimensions
+- WHEN PNG export is triggered
+- THEN the PNG width MUST be 1000 pixels
+- AND the PNG height MUST be calculated proportionally from the SVG's actual viewBox dimensions
+- AND the aspect ratio MUST match the generated SVG exactly
 
 ### Requirement: Text Fitting and Layout
 The application SHALL ensure user text fits properly within each city's sign dimensions.
@@ -109,4 +76,29 @@ The application SHALL generate and export SVGs that work consistently across mod
 - THEN the preview MUST be responsive and visible
 - AND touch interactions MUST work for all buttons and inputs
 - AND downloads MUST be triggered correctly on mobile browsers
+
+### Requirement: Dynamic SVG Width Calculation
+The application SHALL calculate SVG viewBox width dynamically based on text content length.
+
+#### Scenario: Width calculation for short text
+- GIVEN a street name with 5-10 characters
+- WHEN the SVG is generated
+- THEN the viewBox width MUST be calculated based on character count
+- AND the width MUST NOT be less than 300 pixels minimum
+- AND the sign MUST NOT have excessive whitespace
+
+#### Scenario: Width calculation for long text
+- GIVEN a street name approaching the maximum character limit
+- WHEN the SVG is generated
+- THEN the viewBox width MUST accommodate the full text
+- AND the width MUST NOT exceed 800 pixels maximum
+- AND text MUST remain legible without overflow
+
+#### Scenario: Width scaling per city
+- GIVEN different cities have different font sizes and styling
+- WHEN SVG width is calculated
+- THEN each city MAY have a unique character-to-width scaling factor
+- AND the scaling factor MUST account for the city's font size and weight
+
+---
 
